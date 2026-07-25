@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthBridge — Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-mark"><span class="dot"></span> HealthBridge</div>
+    <nav>
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="doctors">Manage Doctors</button>
+      <button class="nav-btn" data-tab="patients">Manage Patients</button>
+      <button class="nav-btn" data-tab="appointments">Manage Appointments</button>
+      <button class="nav-btn" data-tab="reports">Reports</button>
+    </nav>
+    <div class="user-box">
+      <div class="name" id="sidebarName">—</div>
+      <span class="role-tag">Admin</span>
+      <button class="btn btn-danger btn-sm logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="page-header">
+        <div class="eyebrow">Overview</div>
+        <h1 id="welcomeHeading">Welcome back</h1>
+        <p>A snapshot of the entire HealthBridge platform.</p>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="card">
+        <h3>Recent appointments</h3>
+        <div id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- MANAGE DOCTORS -->
+    <section id="tab-doctors" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Admin Module</div>
+        <h1>Manage doctors</h1>
+        <p>View and remove doctor accounts on the platform.</p>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Specialization</th><th>Experience</th><th>Availability</th><th>Actions</th></tr></thead>
+            <tbody id="doctorsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGE PATIENTS -->
+    <section id="tab-patients" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Admin Module</div>
+        <h1>Manage patients</h1>
+        <p>View and remove patient accounts on the platform.</p>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Gender</th><th>Actions</th></tr></thead>
+            <tbody id="patientsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGE APPOINTMENTS -->
+    <section id="tab-appointments" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Admin Module</div>
+        <h1>Manage appointments</h1>
+        <p>Full visibility across every appointment in the system.</p>
+      </div>
+      <div class="tabs" id="statusFilterTabs">
+        <button class="tab-btn active" data-status="all">All</button>
+        <button class="tab-btn" data-status="pending">Pending</button>
+        <button class="tab-btn" data-status="confirmed">Confirmed</button>
+        <button class="tab-btn" data-status="completed">Completed</button>
+        <button class="tab-btn" data-status="cancelled">Cancelled</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="apptTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="tab-reports" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Admin Module</div>
+        <h1>Reports</h1>
+        <p>High-level breakdown of platform activity.</p>
+      </div>
+      <div class="stat-grid" id="reportStatGrid"></div>
+      <div class="card">
+        <h3>Appointment status breakdown</h3>
+        <div id="reportBars"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

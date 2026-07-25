@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthBridge — Doctor Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-mark"><span class="dot"></span> HealthBridge</div>
+    <nav>
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="appointments">Appointments</button>
+      <button class="nav-btn" data-tab="records">Patient Records</button>
+      <button class="nav-btn" data-tab="profile">My Profile</button>
+    </nav>
+    <div class="user-box">
+      <div class="name" id="sidebarName">—</div>
+      <span class="role-tag">Doctor</span>
+      <button class="btn btn-danger btn-sm logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="page-header">
+        <div class="eyebrow">Overview</div>
+        <h1 id="welcomeHeading">Welcome back</h1>
+        <p>Here's what's happening with your patients today.</p>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="card">
+        <h3>Pending appointment requests</h3>
+        <div id="pendingList"></div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENTS -->
+    <section id="tab-appointments" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Doctor Module</div>
+        <h1>Manage appointments</h1>
+        <p>Confirm, complete or cancel appointments booked with you.</p>
+      </div>
+      <div class="tabs" id="statusFilterTabs">
+        <button class="tab-btn active" data-status="all">All</button>
+        <button class="tab-btn" data-status="pending">Pending</button>
+        <button class="tab-btn" data-status="confirmed">Confirmed</button>
+        <button class="tab-btn" data-status="completed">Completed</button>
+        <button class="tab-btn" data-status="cancelled">Cancelled</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="apptTableBody"></tbody>
+          </table>
+        </div>
+        <div id="apptEmpty" class="empty-state hidden">
+          <div class="icon">🗓️</div>
+          <p>No appointments in this category yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATIENT RECORDS -->
+    <section id="tab-records" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Doctor Module</div>
+        <h1>Update patient records</h1>
+        <p>Add a diagnosis, prescription or note after a consultation.</p>
+      </div>
+      <div class="card" style="max-width:600px;">
+        <div id="recordSuccess" class="success-msg"></div>
+        <div id="recordError" class="error-msg"></div>
+        <form id="recordForm">
+          <div class="field">
+            <label for="recordPatient">Patient</label>
+            <select id="recordPatient" required></select>
+          </div>
+          <div class="field">
+            <label for="recordDate">Visit date</label>
+            <input type="date" id="recordDate" required />
+          </div>
+          <div class="field">
+            <label for="recordDiagnosis">Diagnosis</label>
+            <input type="text" id="recordDiagnosis" required placeholder="e.g. Seasonal flu" />
+          </div>
+          <div class="field">
+            <label for="recordPrescription">Prescription</label>
+            <textarea id="recordPrescription" rows="2" placeholder="Medicines and dosage"></textarea>
+          </div>
+          <div class="field">
+            <label for="recordNotes">Notes</label>
+            <textarea id="recordNotes" rows="2" placeholder="Any additional notes"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save record</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Records you've added</h3>
+        <div id="recordsList"></div>
+        <div id="recordsEmpty" class="empty-state hidden">
+          <div class="icon">📄</div>
+          <p>No records added yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="tab-profile" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Doctor Module</div>
+        <h1>My profile</h1>
+        <p>Keep your professional details up to date.</p>
+      </div>
+      <div class="card" style="max-width:560px;">
+        <div id="profileSuccess" class="success-msg"></div>
+        <form id="profileForm">
+          <div class="field"><label for="pName">Full name</label><input type="text" id="pName" required /></div>
+          <div class="field"><label for="pEmail">Email</label><input type="email" id="pEmail" disabled /></div>
+          <div class="field"><label for="pPhone">Phone</label><input type="tel" id="pPhone" required /></div>
+          <div class="grid-2">
+            <div class="field"><label for="pSpecialization">Specialization</label><input type="text" id="pSpecialization" /></div>
+            <div class="field"><label for="pExperience">Experience (years)</label><input type="number" id="pExperience" min="0" /></div>
+          </div>
+          <div class="field"><label for="pAvailability">Availability</label><input type="text" id="pAvailability" /></div>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/doctor.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthBridge — Patient Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-mark"><span class="dot"></span> HealthBridge</div>
+    <nav>
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="book">Book Appointment</button>
+      <button class="nav-btn" data-tab="appointments">My Appointments</button>
+      <button class="nav-btn" data-tab="records">Medical Records</button>
+      <button class="nav-btn" data-tab="profile">My Profile</button>
+    </nav>
+    <div class="user-box">
+      <div class="name" id="sidebarName">—</div>
+      <span class="role-tag">Patient</span>
+      <button class="btn btn-danger btn-sm logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="page-header">
+        <div class="eyebrow">Overview</div>
+        <h1 id="welcomeHeading">Welcome back</h1>
+        <p>Here's a quick look at your appointments and records.</p>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="card">
+        <h3>Upcoming appointments</h3>
+        <div id="upcomingList"></div>
+      </div>
+    </section>
+
+    <!-- BOOK APPOINTMENT -->
+    <section id="tab-book" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Patient Module</div>
+        <h1>Book an appointment</h1>
+        <p>Choose a doctor, date and time that works for you.</p>
+      </div>
+      <div class="card" style="max-width:560px;">
+        <div id="bookError" class="error-msg"></div>
+        <div id="bookSuccess" class="success-msg"></div>
+        <form id="bookForm">
+          <div class="field">
+            <label for="doctorSelect">Choose doctor</label>
+            <select id="doctorSelect" required></select>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="apptDate">Date</label>
+              <input type="date" id="apptDate" required />
+            </div>
+            <div class="field">
+              <label for="apptTime">Time</label>
+              <input type="time" id="apptTime" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="apptReason">Reason for visit</label>
+            <textarea id="apptReason" rows="3" placeholder="Briefly describe your symptoms or reason"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Confirm booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MY APPOINTMENTS -->
+    <section id="tab-appointments" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Patient Module</div>
+        <h1>My appointments</h1>
+        <p>Track the status of every appointment you've booked.</p>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="apptTableBody"></tbody>
+          </table>
+        </div>
+        <div id="apptEmpty" class="empty-state hidden">
+          <div class="icon">🗓️</div>
+          <p>No appointments yet. Book your first one from the "Book Appointment" tab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDICAL RECORDS -->
+    <section id="tab-records" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Patient Module</div>
+        <h1>Medical records</h1>
+        <p>Diagnoses and prescriptions added by your doctors.</p>
+      </div>
+      <div class="card">
+        <div id="recordsList"></div>
+        <div id="recordsEmpty" class="empty-state hidden">
+          <div class="icon">📄</div>
+          <p>No medical records yet. They'll appear here after a doctor updates your visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="tab-profile" class="tab-panel hidden">
+      <div class="page-header">
+        <div class="eyebrow">Patient Module</div>
+        <h1>My profile</h1>
+        <p>Keep your details up to date.</p>
+      </div>
+      <div class="card" style="max-width:560px;">
+        <div id="profileSuccess" class="success-msg"></div>
+        <form id="profileForm">
+          <div class="field"><label for="pName">Full name</label><input type="text" id="pName" required /></div>
+          <div class="field"><label for="pEmail">Email</label><input type="email" id="pEmail" disabled /></div>
+          <div class="field"><label for="pPhone">Phone</label><input type="tel" id="pPhone" required /></div>
+          <div class="grid-2">
+            <div class="field"><label for="pDob">Date of birth</label><input type="date" id="pDob" /></div>
+            <div class="field">
+              <label for="pGender">Gender</label>
+              <select id="pGender"><option>Female</option><option>Male</option><option>Other</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="pAddress">Address</label><input type="text" id="pAddress" /></div>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/patient.js"></script>
+</body>
+</html>

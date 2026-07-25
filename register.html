@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthBridge — Create Account</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-side">
+    <div>
+      <div class="brand-mark"><span class="dot"></span> HealthBridge</div>
+      <h1>Create your account in under a minute.</h1>
+      <p class="tagline">Register as a patient to book appointments, or as a doctor to manage your schedule and patient records.</p>
+      <div class="module-list">
+        <div class="module-item"><span class="idx">01</span> Patients: appointments, records &amp; profile in one place</div>
+        <div class="module-item"><span class="idx">02</span> Doctors: manage appointments &amp; update patient records</div>
+        <div class="module-item"><span class="idx">03</span> Admin accounts are created by HealthBridge staff only</div>
+      </div>
+    </div>
+    <div class="demo-box">
+      Already registered? Head back to <b>Sign in</b> to access your dashboard.
+    </div>
+  </div>
+
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="pulse-divider">
+        <svg viewBox="0 0 300 22" preserveAspectRatio="none"><path d="M0,11 L70,11 L82,11 L92,2 L102,20 L112,4 L122,11 L300,11" /></svg>
+      </div>
+      <h2>Create account</h2>
+      <p class="sub">Register as a patient or doctor.</p>
+
+      <div id="errorBox" class="error-msg"></div>
+      <div id="successBox" class="success-msg"></div>
+
+      <div class="role-toggle">
+        <button type="button" class="active" data-role="patient">I'm a Patient</button>
+        <button type="button" data-role="doctor">I'm a Doctor</button>
+      </div>
+
+      <form id="registerForm">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" required placeholder="Full name" />
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" required placeholder="10-digit mobile number" />
+        </div>
+
+        <!-- Patient-only fields -->
+        <div id="patientFields">
+          <div class="grid-2">
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input type="date" id="dob" />
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <input type="text" id="address" placeholder="City, State" />
+          </div>
+        </div>
+
+        <!-- Doctor-only fields -->
+        <div id="doctorFields" class="hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="specialization">Specialization</label>
+              <input type="text" id="specialization" placeholder="e.g. Cardiologist" />
+            </div>
+            <div class="field">
+              <label for="experience">Experience (years)</label>
+              <input type="number" id="experience" min="0" placeholder="5" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="availability">Availability</label>
+            <input type="text" id="availability" placeholder="e.g. Mon–Sat, 10 AM – 5 PM" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required minlength="6" placeholder="At least 6 characters" />
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" required minlength="6" placeholder="Re-enter password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="registerBtn">Create account</button>
+      </form>
+
+      <p class="foot-link">Already have an account? <a href="index.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  (function redirectIfLoggedIn() {
+    const user = Auth.getSession();
+    if (user) window.location.href = Auth.dashboardFor(user.role);
+  })();
+
+  let selectedRole = 'patient';
+  const roleButtons = document.querySelectorAll('.role-toggle button');
+  const patientFields = document.getElementById('patientFields');
+  const doctorFields = document.getElementById('doctorFields');
+
+  roleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      roleButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedRole = btn.dataset.role;
+      patientFields.classList.toggle('hidden', selectedRole !== 'patient');
+      doctorFields.classList.toggle('hidden', selectedRole !== 'doctor');
+    });
+  });
+
+  const form = document.getElementById('registerForm');
+  const errorBox = document.getElementById('errorBox');
+  const successBox = document.getElementById('successBox');
+  const registerBtn = document.getElementById('registerBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove('show');
+    successBox.classList.remove('show');
+
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    if (password !== confirmPassword) {
+      errorBox.textContent = 'Passwords do not match.';
+      errorBox.classList.add('show');
+      return;
+    }
+
+    const payload = {
+      role: selectedRole,
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      password
+    };
+    if (selectedRole === 'patient') {
+      payload.dob = document.getElementById('dob').value;
+      payload.gender = document.getElementById('gender').value;
+      payload.address = document.getElementById('address').value.trim();
+    } else {
+      payload.specialization = document.getElementById('specialization').value.trim();
+      payload.experience = Number(document.getElementById('experience').value || 0);
+      payload.availability = document.getElementById('availability').value.trim();
+    }
+
+    registerBtn.textContent = 'Creating account…';
+    registerBtn.disabled = true;
+    try {
+      const user = await HealthBridgeAPI.register(payload);
+      Auth.setSession(user);
+      successBox.textContent = 'Account created! Redirecting to your dashboard…';
+      successBox.classList.add('show');
+      setTimeout(() => { window.location.href = Auth.dashboardFor(user.role); }, 700);
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.classList.add('show');
+      registerBtn.textContent = 'Create account';
+      registerBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

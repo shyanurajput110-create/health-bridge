@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthBridge — Sign In</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-side">
+    <div>
+      <div class="brand-mark"><span class="dot"></span> HealthBridge</div>
+      <h1>One bridge between patients, doctors and care.</h1>
+      <p class="tagline">Book appointments, manage medical records and run your clinic's workflow — all from a single, secure platform.</p>
+
+      <div class="module-list">
+        <div class="module-item"><span class="idx">01</span> Patients book appointments and view medical records</div>
+        <div class="module-item"><span class="idx">02</span> Doctors manage schedules and update patient records</div>
+        <div class="module-item"><span class="idx">03</span> Admins oversee users, doctors and appointment reports</div>
+      </div>
+    </div>
+
+    <div class="demo-box">
+      <b>Demo accounts</b> (for quick testing)<br/>
+      Admin — admin@healthbridge.com / Admin@123<br/>
+      Doctor — anika.sharma@healthbridge.com / Doctor@123<br/>
+      Patient — patient@healthbridge.com / Patient@123
+    </div>
+  </div>
+
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="pulse-divider">
+        <svg viewBox="0 0 300 22" preserveAspectRatio="none"><path d="M0,11 L70,11 L82,11 L92,2 L102,20 L112,4 L122,11 L300,11" /></svg>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to your HealthBridge account.</p>
+
+      <div id="errorBox" class="error-msg"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn">Sign in</button>
+      </form>
+
+      <p class="foot-link">Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // If already logged in, skip straight to the right dashboard.
+  (function redirectIfLoggedIn() {
+    const user = Auth.getSession();
+    if (user) window.location.href = Auth.dashboardFor(user.role);
+  })();
+
+  const form = document.getElementById('loginForm');
+  const errorBox = document.getElementById('errorBox');
+  const loginBtn = document.getElementById('loginBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove('show');
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    loginBtn.textContent = 'Signing in…';
+    loginBtn.disabled = true;
+    try {
+      const user = await HealthBridgeAPI.login(email, password);
+      Auth.setSession(user);
+      window.location.href = Auth.dashboardFor(user.role);
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.classList.add('show');
+      loginBtn.textContent = 'Sign in';
+      loginBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
